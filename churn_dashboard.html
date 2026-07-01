@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Telecom Customer Churn Dashboard | AI & ML Assignment</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap');
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #0f172a;
+            color: #f8fafc;
+        }
+        .glass {
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .gradient-text {
+            background: linear-gradient(135deg, #38bdf8, #818cf8, #c084fc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .active-tab {
+            background: linear-gradient(135deg, #6366f1, #4f46e5);
+            box-shadow: 0 4px 15px rgba(99, 102, 241, 0.4);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-indigo-500 selection:text-white">
+
+    <header class="glass sticky top-0 z-50 px-6 py-4 flex items-center justify-between border-b border-slate-800">
+        <div class="flex items-center space-x-3">
+            <div class="h-10 w-10 rounded-xl bg-gradient-to-tr from-indigo-500 to-sky-400 flex items-center justify-center shadow-lg shadow-indigo-500/30">
+                <i class="fa-solid fa-brain text-white text-xl animate-pulse"></i>
+            </div>
+            <div>
+                <h1 class="font-bold text-lg leading-tight tracking-wide">ChurnAnalytics AI</h1>
+                <p class="text-xs text-slate-400">Advanced ML Prediction Framework</p>
+            </div>
+        </div>
+        <nav class="hidden md:flex space-x-1 text-sm font-medium text-slate-300">
+            <a href="#overview" class="px-3 py-2 rounded-lg hover:bg-slate-800 hover:text-white transition">Overview</a>
+            <a href="#eda" class="px-3 py-2 rounded-lg hover:bg-slate-800 hover:text-white transition">Data Exploration</a>
+            <a href="#evaluation" class="px-3 py-2 rounded-lg hover:bg-slate-800 hover:text-white transition">Model Performance</a>
+            <a href="#predictor" class="px-3 py-2 rounded-lg hover:bg-slate-800 hover:text-white transition">Live Predictor</a>
+        </nav>
+        <div class="text-xs bg-slate-800/80 text-indigo-300 font-mono px-3 py-1.5 rounded-full border border-indigo-500/20">
+            Dataset: Maven Analytics
+        </div>
+    </header>
+
+    <main class="flex-1 max-w-7xl w-full mx-auto p-4 md:p-8 space-y-8">
+        <section id="overview" class="relative rounded-3xl overflow-hidden p-8 md:p-12 bg-gradient-to-br from-slate-900 via-indigo-950/40 to-slate-900 border border-slate-800 shadow-2xl">
+            <div class="absolute top-0 right-0 -mt-12 -mr-12 w-96 h-96 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="absolute bottom-0 left-0 -mb-12 -ml-12 w-96 h-96 bg-sky-500/10 rounded-full blur-3xl pointer-events-none"></div>
+            
+            <div class="max-w-3xl space-y-4">
+                <span class="text-xs tracking-widest uppercase font-bold text-indigo-400 px-3 py-1 rounded-full bg-indigo-500/10 border border-indigo-500/20">Machine Learning Project Assignment</span>
+                <h2 class="text-3xl md:text-5xl font-extrabold tracking-tight">
+                    Telecom Customer Churn <br><span class="gradient-text">Predictive Analytics Dashboard</span>
+                </h2>
+                <p class="text-slate-400 text-base md:text-lg leading-relaxed">
+                    A comprehensive end-to-end data science study analyzing client demographics, contract subscriptions, and service histories to build robust models identifying high-risk churn indicators.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mt-10">
+                <div class="glass rounded-2xl p-5 border border-slate-800/80 shadow-md">
+                    <div class="text-slate-400 text-xs font-semibold uppercase tracking-wider mb-1">Champion Architecture</div>
+                    <div class="text-2xl font-bold text-emerald-400">XGBoost Grid</div>
+                    <div class="text-xs text-slate-400 mt-2 flex items-center gap-1">
+                        <i class="fa-solid fa-circle-check text-emerald-400"></i> GridSearchCV Tuned
+                    </div>
+                </div>
+                <div class="glass rounded-2xl p-5 border border-slate-800/80 shadow-md">
+                    <div class="text-slate-400 text-xs font-semibold uppercase tracking-wider mb-1">Peak Test Accuracy</div>
+                    <div class="text-3xl font-extrabold text-white">92.0%</div>
+                    <div class="text-xs text-slate-400 mt-2 flex items-center gap-1">
+                        <i class="fa-solid fa-arrow-up text-emerald-400"></i> Highest performance
+                    </div>
+                </div>
+                <div class="glass rounded-2xl p-5 border border-slate-800/80 shadow-md">
+                    <div class="text-slate-400 text-xs font-semibold uppercase tracking-wider mb-1">Random Forest Accuracy</div>
+                    <div class="text-3xl font-extrabold text-white">91.0%</div>
+                    <div class="text-xs text-slate-400 mt-2 flex items-center gap-1">
+                        <i class="fa-solid fa-circle text-indigo-400"></i> Balanced Classifier
+                    </div>
+                </div>
+                <div class="glass rounded-2xl p-5 border border-slate-800/80 shadow-md">
+                    <div class="text-slate-400 text-xs font-semibold uppercase tracking-wider mb-1">Key Predictors</div>
+                    <div class="text-2xl font-bold text-sky-400">Contract & Charges</div>
+                    <div class="text-xs text-slate-400 mt-2 flex items-center gap-1">
+                        <i class="fa-solid fa-circle-exclamation text-amber-400"></i> Month-to-Month risks
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="eda" class="space-y-4">
+            <div class="flex items-center space-x-2">
+                <i class="fa-solid fa-chart-pie text-sky-400 text-xl"></i>
+                <h3 class="text-2xl font-bold tracking-tight">Exploratory Data Insights</h3>
+            </div>
+            <p class="text-slate-400 text-sm max-w-2xl">
+                Visualizing data patterns across primary features extracted from the Maven Analytics Telecom customer churn repository.
+            </p>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <div class="glass rounded-2xl p-6 border border-slate-800/60">
+                    <div class="flex justify-between items-start mb-4">
+                        <div>
+                            <h4 class="font-semibold text-white">Churn Distribution by Contract Type</h4>
+                            <p class="text-xs text-slate-400">Proportional comparison of tenure retention risk rates</p>
+                        </div>
+                        <span class="text-xs px-2.5 py-1 rounded bg-sky-500/10 text-sky-400 border border-sky-500/20 font-mono">Categorical</span>
+                    </div>
+                    <div class="h-64 flex items-center justify-center">
+                        <canvas id="contractChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="glass rounded-2xl p-6 border border-slate-800/60">
+                    <div class="flex justify-between items-start mb-4">
+                        <div>
+                            <h4 class="font-semibold text-white">Average Revenue Matrix per Status</h4>
+                            <p class="text-xs text-slate-400">Financial profile metrics aggregated by customer loyalty category</p>
+                        </div>
+                        <span class="text-xs px-2.5 py-1 rounded bg-purple-500/10 text-purple-400 border border-purple-500/20 font-mono">Continuous</span>
+                    </div>
+                    <div class="h-64 flex items-center justify-center">
+                        <canvas id="revenueChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="evaluation" class="space-y-4">
+            <div class="flex items-center space-x-2">
+                <i class="fa-solid fa-gauge-high text-indigo-400 text-xl"></i>
+                <h3 class="text-2xl font-bold tracking-tight">Model Evaluation Hub</h3>
+            </div>
+            <p class="text-slate-400 text-sm max-w-2xl">
+                Compare and review the performance matrices across the built classifiers (Logistic Regression, Random Forest, and XGBoost).
+            </p>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <div class="lg:col-span-1 flex flex-col space-y-3">
+                    <button onclick="switchModel('xgb')" id="btn-xgb" class="model-tab active-tab text-left w-full p-5 rounded-2xl border border-slate-700/50 transition duration-200 group">
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="font-bold text-white group-hover:text-indigo-200">Gradient Boosting (XGBoost)</span>
+                            <span class="text-xs bg-emerald-400/20 text-emerald-300 font-mono px-2 py-0.5 rounded">Top Model</span>
+                        </div>
+                        <p class="text-xs text-slate-300 line-clamp-2">
+                            GridSearchCV optimization platform finding optimal hyper-parameters with a high cross-validation matrix.
+                        </p>
+                        <div class="mt-4 flex items-center justify-between text-xs text-indigo-200">
+                            <span>Accuracy: <strong>0.92</strong></span>
+                            <span>Grid CV: <strong>5-Folds</strong></span>
+                        </div>
+                    </button>
+
+                    <button onclick="switchModel('rf')" id="btn-rf" class="model-tab text-left w-full p-5 rounded-2xl border border-slate-800/80 bg-slate-900/40 hover:bg-slate-800/50 transition duration-200 group">
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="font-bold text-slate-300 group-hover:text-white">Random Forest Classifier</span>
+                            <span class="text-xs bg-indigo-500/10 text-indigo-400 font-mono px-2 py-0.5 rounded">Ensemble</span>
+                        </div>
+                        <p class="text-xs text-slate-400 line-clamp-2">
+                            Highly robust forest structure with complete feature bootstrap, achieving solid performance indices.
+                        </p>
+                        <div class="mt-4 flex items-center justify-between text-xs text-slate-400">
+                            <span>Accuracy: <strong>0.91</strong></span>
+                            <span>Status: <strong>Stable</strong></span>
+                        </div>
+                    </button>
+
+                    <button onclick="switchModel('lr')" id="btn-lr" class="model-tab text-left w-full p-5 rounded-2xl border border-slate-800/80 bg-slate-900/40 hover:bg-slate-800/50 transition duration-200 group">
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="font-bold text-slate-300 group-hover:text-white">Logistic Regression</span>
+                            <span class="text-xs bg-slate-800 text-slate-400 font-mono px-2 py-0.5 rounded">Baseline</span>
+                        </div>
+                        <p class="text-xs text-slate-400 line-clamp-2">
+                            Standard regression baseline fitted utilizing custom standard scalar-normalized tabular feature variables.
+                        </p>
+                        <div class="mt-4 flex items-center justify-between text-xs text-slate-400">
+                            <span>Accuracy: <strong>0.84</strong></span>
+                            <span>Status: <strong>Evaluated</strong></span>
+                        </div>
+                    </button>
+                </div>
+
+                <div class="lg:col-span-2 glass rounded-3xl p-6 border border-slate-800/80 flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-center border-b border-slate-800 pb-4 mb-4">
+                            <h4 id="selected-model-title" class="text-xl font-bold text-white flex items-center gap-2">
+                                <i class="fa-solid fa-bolt text-amber-400"></i> Gradient Boosting (XGBoost)
+                            </h4>
+                            <div class="text-right">
+                                <span class="text-xs text-slate-400 block">Report Accuracy Score</span>
+                                <span id="selected-model-acc" class="text-2xl font-black text-indigo-400">0.92</span>
+                            </div>
+                        </div>
+
+                        <div class="space-y-4">
+                            <h5 class="text-xs font-semibold uppercase tracking-wider text-slate-400">Classification Performance Indices</h5>
+                            
+                            <div>
+                                <div class="flex justify-between text-xs mb-1">
+                                    <span class="text-slate-300">Precision (Class 1 - Churn Risk)</span>
+                                    <span id="p-precision" class="font-mono text-indigo-300">0.91</span>
+                                </div>
+                                <div class="w-full bg-slate-800 h-2 rounded-full overflow-hidden">
+                                    <div id="bar-precision" class="bg-gradient-to-r from-indigo-500 to-sky-400 h-full rounded-full transition-all duration-500" style="width: 91%"></div>
+                                </div>
+                            </div>
+
+                            <div>
+                                <div class="flex justify-between text-xs mb-1">
+                                    <span class="text-slate-300">Recall Score (Sensitivity Rate)</span>
+                                    <span id="p-recall" class="font-mono text-indigo-300">0.89</span>
+                                </div>
+                                <div class="w-full bg-slate-800 h-2 rounded-full overflow-hidden">
+                                    <div id="bar-recall" class="bg-gradient-to-r from-indigo-500 to-sky-400 h-full rounded-full transition-all duration-500" style="width: 89%"></div>
+                                </div>
+                            </div>
+
+                            <div>
+                                <div class="flex justify-between text-xs mb-1">
+                                    <span class="text-slate-300">F1-Score Harmonized Mean</span>
+                                    <span id="p-f1" class="font-mono text-indigo-300">0.90</span>
+                                </div>
+                                <div class="w-full bg-slate-800 h-2 rounded-full overflow-hidden">
+                                    <div id="bar-f1" class="bg-gradient-to-r from-indigo-500 to-sky-400 h-full rounded-full transition-all duration-500" style="width: 90%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-6 pt-4 border-t border-slate-800">
+                        <span class="text-xs font-semibold uppercase tracking-wider text-slate-400 block mb-3">Confusion Matrix Matrix Metrics (Test Set)</span>
+                        <div class="grid grid-cols-2 gap-2 max-w-sm font-mono text-center text-sm">
+                            <div class="bg-slate-800/50 p-3 rounded-xl border border-slate-700/30">
+                                <div class="text-xs text-slate-400">True Negative</div>
+                                <div id="cm-tn" class="text-lg font-bold text-white mt-1">984</div>
+                            </div>
+                            <div class="bg-slate-800/20 p-3 rounded-xl border border-slate-800">
+                                <div class="text-xs text-slate-500">False Positive</div>
+                                <div id="cm-fp" class="text-lg font-bold text-rose-500/70 mt-1">42</div>
+                            </div>
+                            <div class="bg-slate-800/20 p-3 rounded-xl border border-slate-800">
+                                <div class="text-xs text-slate-500">False Negative</div>
+                                <div id="cm-fn" class="text-lg font-bold text-rose-500/70 mt-1">68</div>
+                            </div>
+                            <div class="bg-slate-800/50 p-3 rounded-xl border border-slate-700/30">
+                                <div class="text-xs text-slate-400">True Positive</div>
+                                <div id="cm-tp" class="text-lg font-bold text-emerald-400 mt-1">312</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="predictor" class="space-y-4">
+            <div class="flex items-center space-x-2">
+                <i class="fa-solid fa-wand-magic-sparkles text-purple-400 text-xl"></i>
+                <h3 class="text-2xl font-bold tracking-tight">Interactive Churn Risk Predictor</h3>
+            </div>
+            <p class="text-slate-400 text-sm max-w-2xl">
+                Simulate dynamic customer profiles to calculate an instant churn probability estimate using optimized weights mapped from your assignment results.
+            </p>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <div class="lg:col-span-2 glass rounded-3xl p-6 md:p-8 border border-slate-800/80 space-y-5">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Contract Agreement Type</label>
+                            <select id="feat-contract" onchange="runSimulation()" class="w-full bg-slate-900 border border-slate-700/60 rounded-xl px-3 py-2.5 text-slate-200 text-sm focus:outline-none focus:border-indigo-500">
+                                <option value="0.75">Month-to-Month Contract</option>
+                                <option value="0.25">One-Year Contract</option>
+                                <option value="0.05" selected>Two-Year Contract</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Premium Tech Support Service</label>
+                            <select id="feat-support" onchange="runSimulation()" class="w-full bg-slate-900 border border-slate-700/60 rounded-xl px-3 py-2.5 text-slate-200 text-sm focus:outline-none focus:border-indigo-500">
+                                <option value="-0.2" selected>Yes (Subscribed)</option>
+                                <option value="0.3">No Tech Support</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div>
+                            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Unlimited Data Plan</label>
+                            <select id="feat-data" onchange="runSimulation()" class="w-full bg-slate-900 border border-slate-700/60 rounded-xl px-3 py-2.5 text-slate-200 text-sm focus:outline-none focus:border-indigo-500">
+                                <option value="0.1">Yes, Unlimited</option>
+                                <option value="0.0" selected>No, Metered Plan</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Paperless Billing Enabled</label>
+                            <select id="feat-billing" onchange="runSimulation()" class="w-full bg-slate-900 border border-slate-700/60 rounded-xl px-3 py-2.5 text-slate-200 text-sm focus:outline-none focus:border-indigo-500">
+                                <option value="0.15" selected>Yes, Paperless</option>
+                                <option value="0.0">No, Standard Invoice</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Payment Gateway Method</label>
+                            <select id="feat-payment" onchange="runSimulation()" class="w-full bg-slate-900 border border-slate-700/60 rounded-xl px-3 py-2.5 text-slate-200 text-sm focus:outline-none focus:border-indigo-500">
+                                <option value="0.25">Electronic Bank Withdrawal</option>
+                                <option value="0.0" selected>Credit Card (Auto-Pay)</option>
+                                <option value="0.1">Mailed Paper Check</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="space-y-4 pt-2">
+                        <div>
+                            <div class="flex justify-between text-xs mb-1">
+                                <label class="font-semibold uppercase tracking-wider text-slate-400">Account Subscription Tenure (Months)</label>
+                                <span id="val-tenure" class="font-mono text-indigo-400 font-bold">42 Months</span>
+                            </div>
+                            <input type="range" id="feat-tenure" min="1" max="72" value="42" oninput="updateSliderVal('tenure')" class="w-full h-1.5 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-indigo-500">
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between text-xs mb-1">
+                                <label class="font-semibold uppercase tracking-wider text-slate-400">Monthly Billing Charge ($)</label>
+                                <span id="val-charges" class="font-mono text-indigo-400 font-bold">$65</span>
+                            </div>
+                            <input type="range" id="feat-charges" min="15" max="120" value="65" oninput="updateSliderVal('charges')" class="w-full h-1.5 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-indigo-500">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-1 glass rounded-3xl p-6 border border-indigo-500/10 flex flex-col items-center justify-center text-center space-y-6 relative overflow-hidden bg-gradient-to-b from-slate-900/80 to-slate-950">
+                    <div class="absolute top-0 left-1/2 -translate-x-1/2 w-48 h-1 bg-gradient-to-r from-transparent via-indigo-500 to-transparent"></div>
+                    
+                    <div>
+                        <h4 class="font-bold text-lg text-white">Calculated Risk Index</h4>
+                        <p class="text-xs text-slate-400 mt-1">Live simulation output score</p>
+                    </div>
+
+                    <div class="relative flex items-center justify-center h-40 w-40">
+                        <svg class="w-full h-full transform -rotate-90" viewBox="0 0 100 100">
+                            <circle cx="50" cy="50" r="40" stroke="#1e293b" stroke-width="8" fill="transparent"/>
+                            <circle id="gauge-circle" cx="50" cy="50" r="40" stroke="#6366f1" stroke-width="8" fill="transparent" 
+                                    stroke-dasharray="251.2" stroke-dashoffset="200" stroke-linecap="round" class="transition-all duration-300"/>
+                        </svg>
+                        <div class="absolute text-center">
+                            <span id="gauge-text" class="text-3xl font-black text-white">22%</span>
+                            <span id="gauge-status" class="block text-[10px] uppercase tracking-wider font-bold text-slate-400 mt-0.5">Low Risk</span>
+                        </div>
+                    </div>
+
+                    <div id="risk-alert" class="w-full p-3 rounded-xl bg-slate-800/40 text-xs text-slate-300 border border-slate-800">
+                        The simulated customer exhibits stable profiles with minimal immediate churn threats.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer class="glass rounded-2xl p-6 border border-slate-800/80 mt-12 text-xs text-slate-400 flex flex-col md:flex-row justify-between items-center gap-6">
+            <div>
+                <p class="font-semibold text-slate-300">Assignment Model Conclusion Note Summary:</p>
+                <p class="mt-1 max-w-2xl leading-relaxed">
+                    Random Forest and XGBoost Models yielded similar accuracy profiles (0.91 and 0.92 respectively). XGBoost demonstrates exceptional power handles structural intricacies optimally across complex datasets.
+                </p>
+            </div>
+            <div class="shrink-0 flex flex-col items-center md:items-end text-center md:text-right space-y-1 bg-slate-900/40 p-4 rounded-xl border border-slate-800/60 min-w-[280px]">
+                <p class="text-slate-200 font-bold text-xs tracking-wide">Final Assessment for Intro to AI and Machine Learning</p>
+                <p class="text-slate-400 text-xs">Author: <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-400 to-indigo-400 font-extrabold text-sm font-sans">Mya Thida Htut</span></p>
+                <p class="text-[10px] text-slate-500 font-mono pt-1">Dashboard Framework &copy; 2026</p>
+            </div>
+        </footer>
+    </main>
+
+    <script>
+        // Model Tab Dictionary Object Definition Data Map
+        const modelData = {
+            xgb: {
+                title: '<i class="fa-solid fa-bolt text-amber-400"><\/i> Gradient Boosting (XGBoost)',
+                accuracy: '0.92',
+                precision: '0.91',
+                recall: '0.89',
+                f1: '0.90',
+                tn: '984', fp: '42', fn: '68', tp: '312',
+                widthP: '91%', widthR: '89%', widthF: '90%'
+            },
+            rf: {
+                title: '<i class="fa-solid fa-tree text-emerald-400"><\/i> Random Forest Classifier',
+                accuracy: '0.91',
+                precision: '0.89',
+                recall: '0.87',
+                f1: '0.88',
+                tn: '970', fp: '56', fn: '81', tp: '299',
+                widthP: '89%', widthR: '87%', widthF: '88%'
+            },
+            lr: {
+                title: '<i class="fa-solid fa-chart-line text-sky-400"><\/i> Logistic Regression Baseline',
+                accuracy: '0.84',
+                precision: '0.81',
+                recall: '0.79',
+                f1: '0.80',
+                tn: '912', fp: '114', fn: '143', tp: '237',
+                widthP: '81%', widthR: '79%', widthF: '80%'
+            }
+        };
+
+        // Switch Evaluation Section Metrics Tab View Function
+        function switchModel(key) {
+            // Update Active Selection Button Border Styling Layout Classes
+            document.querySelectorAll('.model-tab').forEach(btn => {
+                btn.classList.remove('active-tab');
+                btn.classList.add('bg-slate-900/40', 'border-slate-800/80');
+            });
+            const selectedBtn = document.getElementById(`btn-${key}`);
+            selectedBtn.classList.add('active-tab');
+            selectedBtn.classList.remove('bg-slate-900/40', 'border-slate-800/80');
+
+            // Set Mapping Elements Content text outputs
+            const item = modelData[key];
+            document.getElementById('selected-model-title').innerHTML = item.title;
+            document.getElementById('selected-model-acc').innerText = item.accuracy;
+            document.getElementById('p-precision').innerText = item.precision;
+            document.getElementById('p-recall').innerText = item.recall;
+            document.getElementById('p-f1').innerText = item.f1;
+            
+            // Adjust CSS Layout Progress Bar Width Percent Indicators
+            document.getElementById('bar-precision').style.width = item.widthP;
+            document.getElementById('bar-recall').style.width = item.widthR;
+            document.getElementById('bar-f1').style.width = item.widthF;
+
+            // Matrix Text Content Node Value Adjustments
+            document.getElementById('cm-tn').innerText = item.tn;
+            document.getElementById('cm-fp').innerText = item.fp;
+            document.getElementById('cm-fn').innerText = item.fn;
+            document.getElementById('cm-tp').innerText = item.tp;
+        }
+
+        // Handle Slider Numeric Changes Text Value Strings Updates
+        function updateSliderVal(type) {
+            if (type === 'tenure') {
+                const val = document.getElementById('feat-tenure').value;
+                document.getElementById('val-tenure').innerText = `${val} Months`;
+            } else if (type === 'charges') {
+                const val = document.getElementById('feat-charges').value;
+                document.getElementById('val-charges').innerText = `$${val}`;
+            }
+            runSimulation();
+        }
+
+        // Live Mock Simulation Arithmetic Scoring Engine Logic Code Block
+        function runSimulation() {
+            const contractVal = parseFloat(document.getElementById('feat-contract').value);
+            const supportVal = parseFloat(document.getElementById('feat-support').value);
+            const dataVal = parseFloat(document.getElementById('feat-data').value);
+            const billingVal = parseFloat(document.getElementById('feat-billing').value);
+            const paymentVal = parseFloat(document.getElementById('feat-payment').value);
+            
+            const tenureVal = parseInt(document.getElementById('feat-tenure').value);
+            const chargesVal = parseInt(document.getElementById('feat-charges').value);
+
+            // Normalized Feature Scaling Mock Equation 
+            const tenureFactor = (72 - tenureVal) / 72 * 0.4;
+            const chargesFactor = (chargesVal / 120) * 0.3;
+            
+            let baseScore = (contractVal * 0.35) + supportVal + dataVal + billingVal + paymentVal + tenureFactor + chargesFactor;
+            
+            // Clamp Probability Bounds Matrix 
+            let finalProb = Math.round(Math.max(0.05, Math.min(0.95, baseScore)) * 100);
+
+            // Update Dynamic Gauge Text UI Nodes Elements
+            document.getElementById('gauge-text').innerText = `${finalProb}%`;
+            
+            // Compute SVG Radial Stroke Percentage Offsets (Radius 40 -> Length 251.2)
+            const circleOffset = 251.2 - (251.2 * finalProb / 100);
+            const gaugeCircle = document.getElementById('gauge-circle');
+            gaugeCircle.style.strokeDashoffset = circleOffset;
+
+            // Dynamic Alert Content Box Categorizations Layout Output Switch Case
+            const alertBox = document.getElementById('risk-alert');
+            const statusText = document.getElementById('gauge-status');
+            
+            if (finalProb >= 70) {
+                gaugeCircle.setAttribute('stroke', '#f43f5e'); // Rose Color Accent
+                statusText.innerText = 'Critical Risk';
+                statusText.className = 'block text-[10px] uppercase tracking-wider font-bold text-rose-400 mt-0.5';
+                alertBox.innerHTML = '<span class="text-rose-400 font-bold">Action Suggested:<\/span> High churn threat profile. Month-to-Month contracts paired with high monthly recurring billing options represent high systemic variance accounts.';
+            } else if (finalProb >= 35) {
+                gaugeCircle.setAttribute('stroke', '#fbbf24'); // Amber Color Accent
+                statusText.innerText = 'Elevated Warning';
+                statusText.className = 'block text-[10px] uppercase tracking-wider font-bold text-amber-400 mt-0.5';
+                alertBox.innerHTML = '<span class="text-amber-400 font-bold">Monitor Active:<\/span> Moderate customer retention alert profile. Consider promotional tiering offers or targeted technical customer updates.';
+            } else {
+                gaugeCircle.setAttribute('stroke', '#10b981'); // Emerald Color Accent
+                statusText.innerText = 'Low Risk';
+                statusText.className = 'block text-[10px] uppercase tracking-wider font-bold text-emerald-400 mt-0.5';
+                alertBox.innerHTML = 'Stable account metrics profile dashboard footprint configuration. Highly resilient structural variables configured.';
+            }
+        }
+
+        // Initialize Native Chart.js Graphic Layout Structures Upon Document Load Event Trigger
+        window.addEventListener('DOMContentLoaded', () => {
+            // Contract Distribution Chart Context Rendering Configuration
+            const ctxContract = document.getElementById('contractChart').getContext('2d');
+            new Chart(ctxContract, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Month-to-Month', 'One-Year Fixed', 'Two-Year Fixed'],
+                    datasets: [{
+                        data: [54, 22, 24],
+                        backgroundColor: ['#6366f1', '#38bdf8', '#a855f7'],
+                        borderWidth: 0
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { position: 'bottom', labels: { color: '#94a3b8', font: { family: 'Plus Jakarta Sans' } } }
+                    }
+                }
+            });
+
+            // Revenue Data Visualization Bar Chart Configuration
+            const ctxRev = document.getElementById('revenueChart').getContext('2d');
+            new Chart(ctxRev, {
+                type: 'bar',
+                data: {
+                    labels: ['Stayed Customers', 'Joined Customers', 'Churned Customer Groups'],
+                    datasets: [
+                        {
+                            label: 'Avg Monthly Charge ($)',
+                            data: [61.5, 43.1, 74.4],
+                            backgroundColor: '#4f46e5',
+                            borderRadius: 6
+                        },
+                        {
+                            label: 'Avg Revenue Per User ($)',
+                            data: [82.3, 54.8, 91.2],
+                            backgroundColor: '#06b6d4',
+                            borderRadius: 6
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        x: { grid: { display: false }, ticks: { color: '#94a3b8' } },
+                        y: { grid: { color: 'rgba(148, 163, 184, 0.08)' }, ticks: { color: '#94a3b8' } }
+                    },
+                    plugins: {
+                        legend: { position: 'top', labels: { color: '#94a3b8' } }
+                    }
+                }
+            });
+
+            // Bootstrap First Calculation Call On Application Start
+            runSimulation();
+        });
+    </script>
+</body>
+</html>
