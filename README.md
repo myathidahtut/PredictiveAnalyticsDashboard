@@ -19,6 +19,10 @@ An interactive front-end for presenting customer churn analysis — built around
 
 HTML5, Tailwind CSS (CDN), Chart.js, Font Awesome, Google Fonts (Plus Jakarta Sans)
 
+## Live demo
+
+[myathidahtut.github.io/PredictiveAnalyticsDashboard](https://myathidahtut.github.io/PredictiveAnalyticsDashboard/)
+
 ## Run it locally
 
 No install required — it's a single static page.
@@ -26,5 +30,5 @@ No install required — it's a single static page.
 ```bash
 git clone https://github.com/myathidahtut/PredictiveAnalyticsDashboard.git
 cd PredictiveAnalyticsDashboard
-# open churn_dashboard.html in a browser
+# open index.html in a browser
 ```
